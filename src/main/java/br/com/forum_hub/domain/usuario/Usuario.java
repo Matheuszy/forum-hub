@@ -126,4 +126,11 @@ public class Usuario implements UserDetails {
     public void alterarSenha(String senhaCriptografada) {
         this.senha = senhaCriptografada;
     }
+
+    public void adicionarPerfil(Perfil perfil) {
+        if (this.perfil.contains(perfil)) {
+            throw new RegraDeNegocioException("O usuário já possui esse perfil!");
+        }
+        this.perfil.add(perfil);
+    }
 }
