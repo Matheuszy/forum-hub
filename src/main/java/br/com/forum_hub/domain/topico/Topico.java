@@ -65,7 +65,7 @@ public class Topico {
         return mensagem;
     }
 
-    public String getAutor() {
+    public Usuario getAutor() {
         return autor.getNickName();
     }
 

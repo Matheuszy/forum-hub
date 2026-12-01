@@ -35,6 +35,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/topicos").hasRole("ESTUDANTE")
                         .requestMatchers(HttpMethod.PUT, "/topicos").hasRole("ESTUDANTE")
                         .requestMatchers(HttpMethod.DELETE, "/topicos/**").hasRole("ESTUDANTE")
+                        .requestMatchers(HttpMethod.PATCH, "/topicos/{idTopico}/respostas/**").hasAnyRole("INSTRUTOR", "ESTUDANTE")
                         .requestMatchers(HttpMethod.PATCH, "/topicos/**").hasRole("MODERADOR")
                         .requestMatchers(HttpMethod.PATCH, "/adicionar-perfil/").hasRole("ADMIN")
                         .anyRequest().authenticated())
