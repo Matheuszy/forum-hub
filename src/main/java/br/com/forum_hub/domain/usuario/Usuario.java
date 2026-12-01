@@ -38,7 +38,7 @@ public class Usuario implements UserDetails {
 
     }
 
-    public Usuario(@Valid DadosCadastroUsuario dados, String senhaCriptografada) {
+    public Usuario(@Valid DadosCadastroUsuario dados, String senhaCriptografada, Perfil perfil) {
         this.email = dados.email();
         this.senha = senhaCriptografada;
         this.nomeCompleto = dados.nomeCompleto();
@@ -49,6 +49,7 @@ public class Usuario implements UserDetails {
         this.token = UUID.randomUUID().toString();
         this.expiracaoToken = LocalDateTime.now().plusMinutes(30);
         this.ativo = false;
+        this.perfil.add(perfil);
     }
 
     @Override
