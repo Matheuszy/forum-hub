@@ -1,5 +1,6 @@
 package br.com.forum_hub.domain.usuario;
 
+import br.com.forum_hub.domain.perfil.DadosPerfil;
 import br.com.forum_hub.domain.perfil.PerfilNome;
 import br.com.forum_hub.domain.perfil.PerfilRepository;
 import br.com.forum_hub.infra.email.EmailService;
@@ -75,5 +76,17 @@ public class UsuarioService implements UserDetailsService {
     @Transactional
     public void desativarUsuario(Usuario usuario) {
         usuario.desativar();
+    }
+
+    @Transactional
+    public Usuario adicionarPerfil(Long id, @Valid DadosPerfil dados) {
+        var usuario = usuarioRepository.findById(id).orElseThrow(() -> new RegraDeNegocioException("Usuário não encontrado!"));
+        var perfil = perfilRepository.findByNome(dados.perfilNome());
+        if (perfil == null) {
+            throw new RegraDeNegocioException("Perfil não encontrado!");
+        }
+        usuario.adicionarPerfil(perfil);
+        return usuario;
+
     }
 }
