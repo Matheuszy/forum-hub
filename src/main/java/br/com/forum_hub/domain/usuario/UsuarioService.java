@@ -25,7 +25,7 @@ public class UsuarioService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return usuarioRepository.findByEmailIgnoreCaseAndVericadoTrue(username)
+        return usuarioRepository.findByEmailIgnoreCaseAndVerificadoTrue(username)
                 .orElseThrow(() -> new UsernameNotFoundException("O usuário não foi encontrado!"));
     }
 
@@ -43,8 +43,8 @@ public class UsuarioService implements UserDetailsService {
         usuario.verificar();
     }
 
-    public Usuario buscarPeloNomeUsuario(String nomeUsuario) {
-        return usuarioRepository.findByNomeUsuarioIgnoreCaseAndVerificadoTrueAndAtivoTrue(nomeUsuario).orElseThrow(
+    public Usuario buscarPeloNomeUsuario(String nickName) {
+        return usuarioRepository.findByNickNameIgnoreCaseAndVerificadoTrueAndAtivoTrue(nickName).orElseThrow(
                 () -> new RegraDeNegocioException("Usuário não encontrado!"));
     }
 
