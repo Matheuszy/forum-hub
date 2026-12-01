@@ -1,5 +1,7 @@
 package br.com.forum_hub.domain.usuario;
 
+import br.com.forum_hub.domain.perfil.PerfilNome;
+import br.com.forum_hub.domain.perfil.PerfilRepository;
 import br.com.forum_hub.infra.email.EmailService;
 import br.com.forum_hub.infra.exception.RegraDeNegocioException;
 import jakarta.transaction.Transactional;
@@ -16,11 +18,13 @@ public class UsuarioService implements UserDetailsService {
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final EmailService emailService;
+    private final PerfilRepository perfilRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, EmailService emailService) {
+    public UsuarioService(UsuarioRepository usuarioRepository, EmailService emailService, PerfilRepository perfilRepository) {
         this.usuarioRepository = usuarioRepository;
         this.bCryptPasswordEncoder = new BCryptPasswordEncoder();
         this.emailService = emailService;
+        this.perfilRepository = perfilRepository;
     }
 
     @Override
@@ -32,7 +36,8 @@ public class UsuarioService implements UserDetailsService {
     @Transactional
     public Usuario cadastrar(@Valid DadosCadastroUsuario dados) {
         var senhaCriptografada = bCryptPasswordEncoder.encode(dados.senha());
-        var usuario = new Usuario(dados, senhaCriptografada);
+        var perfil = perfilRepository.findByNome(PerfilNome.ESTUDANTE);
+        var usuario = new Usuario(dados, senhaCriptografada, perfil);
         emailService.enviarEmailVerificacao(usuario);
         return usuarioRepository.save(usuario);
     }
