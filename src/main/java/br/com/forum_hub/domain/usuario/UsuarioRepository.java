@@ -14,4 +14,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
    Optional<Usuario> findByNickNameIgnoreCaseAndVerificadoTrueAndAtivoTrue(String nickName);
 
 
+
+    Optional<Usuario> findByEmailIgnoreCaseAndVerificadoTrueAndAtivoTrue(String email);
 }
