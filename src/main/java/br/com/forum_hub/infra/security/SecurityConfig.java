@@ -29,7 +29,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain( HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/refresh", "/cadastrar", "/verificar-conta").permitAll()
+                        .requestMatchers("/login/**", "/refresh", "/cadastrar", "/verificar-conta").permitAll()
                         .requestMatchers(HttpMethod.GET, "/cursos/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/topicos/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/topicos").hasRole("ESTUDANTE")
